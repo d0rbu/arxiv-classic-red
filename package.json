@@ -1,0 +1,21 @@
+{
+  "name": "arxiv-classic-red",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox add-on that restores arXiv's classic red site header.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "build": "web-ext build --source-dir extension --artifacts-dir web-ext-artifacts --overwrite-dest",
+    "lint": "web-ext lint --source-dir extension --warnings-as-errors",
+    "test": "npm run test:static && npm run lint && npm run test:behavior",
+    "test:behavior": "node scripts/test-css-behavior.mjs",
+    "test:static": "node scripts/validate-extension.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^27.3.0",
+    "web-ext": "^10.4.0"
+  }
+}
